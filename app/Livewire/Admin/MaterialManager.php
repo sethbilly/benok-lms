@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\Course;
 use App\Models\CourseMaterial;
 use App\Models\CourseModule;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -113,7 +114,7 @@ class MaterialManager extends Component
         $count = count($this->files) ?: 1;
         $this->showModal = false;
         $this->resetForm();
-        session()->flash('success', $count . ' material(s) saved successfully.');
+        session()->flash('success', $count.' material(s) saved successfully.');
     }
 
     public function deleteMaterial(int $id): void
@@ -146,7 +147,7 @@ class MaterialManager extends Component
         $this->files = [];
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         return view('livewire.admin.material-manager', [
             'materials' => CourseMaterial::query()

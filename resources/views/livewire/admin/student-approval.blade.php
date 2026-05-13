@@ -59,8 +59,12 @@
         <div class="mb-4 flex items-center justify-between rounded-xl bg-indigo-50 border border-indigo-200 px-5 py-3">
             <p class="text-sm font-medium text-indigo-800">{{ count($selected) }} student(s) selected</p>
             <div class="flex items-center gap-3">
-                <button wire:click="bulkApprove" wire:confirm="Approve {{ count($selected) }} selected student(s)? This will generate passwords and activate their accounts." class="rounded-lg bg-green-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-green-700 transition">Approve Selected</button>
-                <button wire:click="bulkReject" wire:confirm="Reject {{ count($selected) }} selected student(s)?" class="rounded-lg bg-red-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-red-700 transition">Reject Selected</button>
+                @if(auth()->user()->hasPermission('student_approvals.bulk_approve'))
+                    <button wire:click="bulkApprove" wire:confirm="Approve {{ count($selected) }} selected student(s)? This will generate passwords and activate their accounts." class="rounded-lg bg-green-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-green-700 transition">Approve Selected</button>
+                @endif
+                @if(auth()->user()->hasPermission('student_approvals.bulk_reject'))
+                    <button wire:click="bulkReject" wire:confirm="Reject {{ count($selected) }} selected student(s)?" class="rounded-lg bg-red-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-red-700 transition">Reject Selected</button>
+                @endif
                 <button wire:click="$set('selected', [])" class="text-xs text-gray-600 hover:text-gray-800 font-medium">Clear</button>
             </div>
         </div>
@@ -108,8 +112,16 @@
                         <td class="px-6 py-4 text-xs text-gray-500">{{ $student->created_at->format('M d, Y H:i') }}</td>
                         <td class="px-6 py-4 text-right">
                             @if($student->registration_status === 'pending')
-                                <button wire:click="approve({{ $student->id }})" class="text-xs text-green-600 hover:text-green-800 font-medium mr-2">Approve</button>
-                                <button wire:click="reject({{ $student->id }})" class="text-xs text-red-600 hover:text-red-800 font-medium">Reject</button>
+                                @if(auth()->user()->hasPermission('student_approvals.approve'))
+                                    <button wire:click="approve({{ $student->id }})" class="text-green-600 hover:text-green-800 mr-2" title="Approve Student">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </button>
+                                @endif
+                                @if(auth()->user()->hasPermission('student_approvals.reject'))
+                                    <button wire:click="reject({{ $student->id }})" class="text-red-600 hover:text-red-800" title="Reject Student">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                @endif
                             @elseif($student->registration_status === 'approved')
                                 <span class="text-xs text-gray-400">Approved</span>
                             @else

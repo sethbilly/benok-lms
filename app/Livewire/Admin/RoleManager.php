@@ -2,13 +2,17 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Permission;
 use App\Models\Role;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
 class RoleManager extends Component
 {
     public bool $showModal = false;
+
+    public bool $showPermissionModal = false;
 
     public ?int $editingId = null;
 
@@ -20,6 +24,8 @@ class RoleManager extends Component
 
     public bool $is_active = true;
 
+    public array $selectedPermissions = [];
+
     public function openModal(?int $id = null): void
     {
         $this->resetForm();
@@ -30,8 +36,19 @@ class RoleManager extends Component
             $this->slug = $role->slug;
             $this->description = $role->description ?? '';
             $this->is_active = $role->is_active;
+
+            // Load permissions for this role
+            $this->selectedPermissions = $role->permissions->pluck('id')->toArray();
         }
         $this->showModal = true;
+    }
+
+    public function openPermissionModal(int $roleId): void
+    {
+        $this->editingId = $roleId;
+        $role = Role::query()->with('permissions')->findOrFail($roleId);
+        $this->selectedPermissions = $role->permissions->pluck('id')->toArray();
+        $this->showPermissionModal = true;
     }
 
     public function updatedName(): void
@@ -51,7 +68,7 @@ class RoleManager extends Component
         if (! $this->editingId) {
             $rules['slug'][] = 'unique:roles';
         } else {
-            $rules['slug'][] = 'unique:roles,slug,' . $this->editingId;
+            $rules['slug'][] = 'unique:roles,slug,'.$this->editingId;
         }
 
         $this->validate($rules);
@@ -64,14 +81,33 @@ class RoleManager extends Component
         ];
 
         if ($this->editingId) {
-            Role::query()->findOrFail($this->editingId)->update($data);
+            $role = Role::query()->findOrFail($this->editingId);
+            $role->update($data);
+            // Sync permissions
+            $role->permissions()->sync($this->selectedPermissions);
         } else {
-            Role::query()->create($data);
+            $role = Role::query()->create($data);
         }
 
         $this->showModal = false;
         $this->resetForm();
         session()->flash('success', 'Role saved successfully.');
+    }
+
+    public function savePermissions(): void
+    {
+        $this->validate([
+            'selectedPermissions' => ['array'],
+            'selectedPermissions.*' => ['integer', 'exists:permissions,id'],
+        ]);
+
+        if ($this->editingId) {
+            $role = Role::query()->findOrFail($this->editingId);
+            $role->permissions()->sync($this->selectedPermissions);
+        }
+
+        $this->showPermissionModal = false;
+        session()->flash('success', 'Permissions updated successfully.');
     }
 
     public function toggleActive(int $id): void
@@ -99,12 +135,21 @@ class RoleManager extends Component
         $this->slug = '';
         $this->description = '';
         $this->is_active = true;
+        $this->selectedPermissions = [];
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
+        $groupedPermissions = Permission::query()
+            ->orderBy('group')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('group');
+
         return view('livewire.admin.role-manager', [
             'roles' => Role::query()->withCount('users')->get(),
+            'permissions' => Permission::all(),
+            'groupedPermissions' => $groupedPermissions,
         ]);
     }
 }

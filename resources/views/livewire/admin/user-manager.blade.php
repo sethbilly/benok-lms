@@ -5,12 +5,16 @@
             <p class="text-sm text-gray-500">Manage administrator and instructor accounts. Students are managed under <a href="{{ route('admin.students') }}" class="text-indigo-600 hover:underline">Students</a>.</p>
         </div>
         <div class="flex gap-2">
-            <button wire:click="openBulkModal" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition">
-                Bulk Upload
-            </button>
-            <button wire:click="openCreateModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
-                Add User
-            </button>
+            @if(auth()->user()->hasPermission('users.bulk_upload'))
+                <button wire:click="openBulkModal" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition">
+                    Bulk Upload
+                </button>
+            @endif
+            @if(auth()->user()->hasPermission('users.add'))
+                <button wire:click="openCreateModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                    Add User
+                </button>
+            @endif
         </div>
     </div>
 
@@ -71,13 +75,34 @@
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-500">{{ $user->phone ?? '—' }}</td>
                         <td class="px-6 py-4">
-                            <button wire:click="toggleActive({{ $user->id }})" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium cursor-pointer
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium
                                 {{ $user->is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
-                                {{ $user->is_active ? 'Active' : 'Inactive' }}
-                            </button>
+                                @if($user->is_active)
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Active
+                                @else
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                                    Inactive
+                                @endif
+                            </span>
                         </td>
                         <td class="px-6 py-4 text-right">
-                            <button wire:click="editUser({{ $user->id }})" class="text-sm text-indigo-600 hover:text-indigo-800 font-medium">Edit</button>
+                            <div class="flex items-center justify-end gap-3">
+                                @if(auth()->user()->hasPermission('users.edit'))
+                                    <button wire:click="editUser({{ $user->id }})" class="text-indigo-600 hover:text-indigo-800" title="Edit User">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    </button>
+                                @endif
+                                @if(auth()->user()->hasPermission('users.deactivate'))
+                                    <button wire:click="toggleActive({{ $user->id }})" class="text-gray-600 hover:text-gray-800" title="{{ $user->is_active ? 'Deactivate User' : 'Activate User' }}">
+                                        @if($user->is_active)
+                                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                                        @else
+                                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        @endif
+                                    </button>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -142,6 +167,7 @@
                             @error('selectedRole') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
+
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" wire:click="closeCreateModal" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">Cancel</button>
                         <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition">

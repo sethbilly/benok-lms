@@ -5,14 +5,18 @@
             <p class="text-sm text-gray-500">Manage student accounts and bulk-import via CSV or Excel</p>
         </div>
         <div class="flex gap-2">
-            <button wire:click="openBulkModal" type="button" class="inline-flex items-center gap-2 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
-                Bulk Upload
-            </button>
-            <button wire:click="openCreateModal" type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                Add Student
-            </button>
+            @if(auth()->user()->hasPermission('students.bulk_upload'))
+                <button wire:click="openBulkModal" type="button" class="inline-flex items-center gap-2 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
+                    Bulk Upload
+                </button>
+            @endif
+            @if(auth()->user()->hasPermission('students.add'))
+                <button wire:click="openCreateModal" type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Add Student
+                </button>
+            @endif
         </div>
     </div>
 
@@ -65,10 +69,16 @@
                                 </span>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-right pr-6 space-x-3">
-                                <button wire:click="editStudent({{ $student->id }})" class="text-indigo-600 hover:text-indigo-900 font-medium">Edit</button>
-                                <button wire:click="toggleActive({{ $student->id }})" class="text-gray-600 hover:text-gray-900 font-medium">
-                                    {{ $student->is_active ? 'Deactivate' : 'Activate' }}
-                                </button>
+                                @if(auth()->user()->hasPermission('students.edit'))
+                                    <button wire:click="editStudent({{ $student->id }})" class="text-indigo-600 hover:text-indigo-900" title="Edit Student">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    </button>
+                                @endif
+                                @if(auth()->user()->hasPermission('students.deactivate'))
+                                    <button wire:click="toggleActive({{ $student->id }})" class="text-gray-600 hover:text-gray-900" title="{{ $student->is_active ? 'Deactivate Student' : 'Activate Student' }}">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                                    </button>
+                                @endif
                             </td>
                         </tr>
                     @empty

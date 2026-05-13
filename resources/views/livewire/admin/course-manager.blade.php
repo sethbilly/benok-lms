@@ -4,9 +4,11 @@
             <h2 class="text-2xl font-bold text-gray-900">Course Management</h2>
             <p class="text-sm text-gray-500">Create and manage courses, assign instructors</p>
         </div>
-        <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
-            Add Course
-        </button>
+        @if(auth()->user()->hasPermission('courses.add'))
+            <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                Add Course
+            </button>
+        @endif
     </div>
 
     <div class="mb-6">
@@ -46,8 +48,16 @@
                     </div>
                 @endif
                 <div class="flex gap-2">
-                    <button wire:click="editCourse({{ $course->id }})" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">Edit</button>
-                    <button wire:click="deleteCourse({{ $course->id }})" wire:confirm="Are you sure you want to delete this course?" class="text-xs text-red-600 hover:text-red-800 font-medium">Delete</button>
+                    @if(auth()->user()->hasPermission('courses.edit'))
+                        <button wire:click="editCourse({{ $course->id }})" class="text-indigo-600 hover:text-indigo-800" title="Edit Course">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        </button>
+                    @endif
+                    @if(auth()->user()->hasPermission('courses.delete'))
+                        <button wire:click="deleteCourse({{ $course->id }})" wire:confirm="Are you sure you want to delete this course?" class="text-red-600 hover:text-red-800" title="Delete Course">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    @endif
                 </div>
             </div>
         @empty
@@ -90,26 +100,6 @@
                                 <option value="{{ $pathway->id }}">{{ $pathway->name }}</option>
                             @endforeach
                         </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Semester</label>
-                            <select wire:model="semester_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
-                                <option value="">Select Semester</option>
-                                @foreach($semesters as $semester)
-                                    <option value="{{ $semester->id }}">{{ $semester->academicYear->name }} - {{ $semester->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700">Student Level</label>
-                            <select wire:model="student_level_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
-                                <option value="">Select Level</option>
-                                @foreach($levels as $level)
-                                    <option value="{{ $level->id }}">{{ $level->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Assign Instructors</label>

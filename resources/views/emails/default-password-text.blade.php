@@ -1,6 +1,6 @@
 Hello {{ $name }},
 
-Your Benok LMS account has been activated. Use the temporary credentials below to sign in.
+Your CIMG LMS account has been activated. Use the temporary credentials below to sign in.
 You will be required to set a new password on first login.
 
 Email:    {{ $email }}

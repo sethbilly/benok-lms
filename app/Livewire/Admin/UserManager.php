@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\MailService;
@@ -41,6 +42,13 @@ class UserManager extends Component
 
     public string $selectedRole = '';
 
+    /**
+     * Permission slugs currently selected in the modal.
+     *
+     * @var list<string>
+     */
+    public array $selectedPermissions = [];
+
     public $bulkFile;
 
     public ?int $editingUserId = null;
@@ -69,13 +77,14 @@ class UserManager extends Component
 
     public function editUser(int $userId): void
     {
-        $user = User::query()->findOrFail($userId);
+        $user = User::query()->with('permissions:id,slug')->findOrFail($userId);
         $this->editingUserId = $userId;
         $this->first_name = $user->first_name;
         $this->last_name = $user->last_name;
         $this->email = $user->email;
         $this->phone = $user->phone ?? '';
         $this->selectedRole = $user->roles->first()?->slug ?? '';
+        $this->selectedPermissions = $user->permissions->pluck('slug')->all();
         $this->showCreateModal = true;
     }
 
@@ -114,6 +123,8 @@ class UserManager extends Component
                 $user->roles()->sync([$role->id]);
             }
 
+            $this->syncPermissions($user);
+
             session()->flash('success', 'User updated successfully.');
         } else {
             $password = $this->generateDefaultPassword();
@@ -133,6 +144,8 @@ class UserManager extends Component
             if ($role) {
                 $user->roles()->sync([$role->id]);
             }
+
+            $this->syncPermissions($user);
 
             $smsSent = $mailer->sendDefaultPasswordSms($user->name, $password, $user->phone);
             $mailer->sendDefaultPassword($user->email, $user->name, $password, route('login'));
@@ -257,6 +270,19 @@ class UserManager extends Component
         return Str::upper(Str::random(3)).random_int(100, 999).Str::random(2);
     }
 
+    /**
+     * Sync the selected permission slugs onto the user.
+     */
+    private function syncPermissions(User $user): void
+    {
+        $ids = Permission::query()
+            ->whereIn('slug', $this->selectedPermissions)
+            ->pluck('id')
+            ->all();
+
+        $user->permissions()->sync($ids);
+    }
+
     public function resetForm(): void
     {
         $this->editingUserId = null;
@@ -265,6 +291,7 @@ class UserManager extends Component
         $this->email = '';
         $this->phone = '';
         $this->selectedRole = '';
+        $this->selectedPermissions = [];
         $this->resetErrorBag();
     }
 
@@ -287,9 +314,16 @@ class UserManager extends Component
             ->whereIn('slug', self::ALLOWED_ROLE_SLUGS)
             ->get();
 
+        $groupedPermissions = Permission::query()
+            ->orderBy('group')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('group');
+
         return view('livewire.admin.user-manager', [
             'users' => $users,
             'roles' => $roles,
+            'groupedPermissions' => $groupedPermissions,
         ]);
     }
 }

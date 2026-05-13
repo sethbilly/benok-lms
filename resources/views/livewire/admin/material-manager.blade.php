@@ -4,9 +4,11 @@
             <h2 class="text-2xl font-bold text-gray-900">Course Materials</h2>
             <p class="text-sm text-gray-500">Upload and manage course materials (PDF, Video, DOCX, Audio)</p>
         </div>
-        <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
-            Upload Material
-        </button>
+        @if(auth()->user()->hasPermission('materials.upload'))
+            <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                Upload Material
+            </button>
+        @endif
     </div>
 
     <div class="mb-6 flex flex-col sm:flex-row gap-4">
@@ -53,7 +55,11 @@
                             </button>
                         </td>
                         <td class="px-6 py-4 text-right">
-                            <button wire:click="deleteMaterial({{ $material->id }})" wire:confirm="Delete this material?" class="text-xs text-red-600 hover:text-red-800 font-medium">Delete</button>
+                            @if(auth()->user()->hasPermission('materials.delete'))
+                                <button wire:click="deleteMaterial({{ $material->id }})" wire:confirm="Delete this material?" class="text-red-600 hover:text-red-800" title="Delete Material">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            @endif
                         </td>
                     </tr>
                 @empty
