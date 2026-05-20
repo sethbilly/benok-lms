@@ -23,9 +23,15 @@ class MaterialViewController extends Controller
 
         $headers = [
             'Content-Type' => $material->file_type,
-            'Content-Disposition' => 'inline; filename="' . $material->file_name . '"',
-            'Cache-Control' => 'no-store, no-cache, must-revalidate',
+            'Content-Disposition' => 'inline; filename="'.$material->file_name.'"',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate, private, max-age=0',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
             'X-Content-Type-Options' => 'nosniff',
+            'X-Download-Options' => 'noopen',
+            'X-Frame-Options' => 'SAMEORIGIN',
+            'Referrer-Policy' => 'same-origin',
+            'Content-Security-Policy' => "default-src 'self'; frame-ancestors 'self'",
         ];
 
         return response()->file($disk->path($material->file_path), $headers);

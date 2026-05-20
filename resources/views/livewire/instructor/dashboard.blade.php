@@ -30,7 +30,7 @@
         </div>
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5">
             <div class="flex items-center gap-4">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 </div>
                 <div>
@@ -59,7 +59,7 @@
             @forelse($courses as $course)
                 <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-900/5">
                     <div class="flex items-start justify-between mb-2">
-                        <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">{{ $course->code }}</span>
+                        <span class="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">{{ $course->code }}</span>
                         <span class="text-xs text-gray-400">{{ $course->credit_hours }} Credits</span>
                     </div>
                     <h4 class="text-sm font-semibold text-gray-900 mb-2">{{ $course->title }}</h4>

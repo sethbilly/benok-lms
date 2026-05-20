@@ -9,25 +9,25 @@
 
     <div class="mb-6">
         <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search courses by name or code..."
-            class="w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+            class="w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
     </div>
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($courses as $course)
             <div class="rounded-xl bg-white shadow-sm ring-1 ring-gray-900/5 overflow-hidden hover:shadow-md transition" wire:key="course-{{ $course->id }}">
-                <div class="h-32 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <div class="h-32 bg-gradient-to-br from-brand-500 to-accent-600 flex items-center justify-center">
                     <span class="text-3xl font-bold text-white/30">{{ $course->code }}</span>
                 </div>
                 <div class="p-5">
                     <div class="flex items-start justify-between mb-2">
-                        <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">{{ $course->code }}</span>
+                        <span class="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-sm font-bold text-brand-800">{{ $course->code }}</span>
                         <span class="text-xs text-gray-400">{{ $course->credit_hours }} Credits</span>
                     </div>
-                    <h3 class="text-sm font-semibold text-gray-900 mb-1">{{ $course->title }}</h3>
+                    <h3 class="text-base font-bold text-gray-900 mb-1">{{ $course->title }}</h3>
                     @if($course->pathway)
-                        <span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-0.5 text-[10px] font-medium text-purple-700 mb-1">{{ $course->pathway->name }}</span>
+                        <span class="inline-flex items-center rounded-md bg-accent-50 px-2 py-0.5 text-[10px] font-medium text-accent-700 mb-1">{{ $course->pathway->name }}</span>
                     @endif
-                    <p class="text-xs text-gray-500 mb-3 line-clamp-2">{{ $course->description ?? 'No description available' }}</p>
+                    <p class="text-sm font-medium text-gray-700 mb-3 line-clamp-2">{{ $course->description ?? 'No description available' }}</p>
 
                     <div class="flex items-center gap-3 text-xs text-gray-400 mb-3">
                         <span>{{ $course->enrollments_count }} students</span>
@@ -49,7 +49,7 @@
                         <span class="block w-full rounded-lg bg-gray-100 px-4 py-2 text-center text-xs font-medium text-gray-500">Already Enrolled</span>
                     @else
                         <button wire:click="enroll({{ $course->id }})" wire:confirm="{{ $course->requires_approval ? 'This course requires admin approval. Submit enrollment request?' : 'Enroll in this course?' }}"
-                            class="block w-full rounded-lg bg-indigo-600 px-4 py-2 text-center text-xs font-medium text-white hover:bg-indigo-700 transition">
+                            class="block w-full rounded-lg bg-brand-600 px-4 py-2 text-center text-xs font-medium text-white hover:bg-brand-700 transition">
                             {{ $course->requires_approval ? 'Request Enrollment' : 'Enroll Now' }}
                         </button>
                     @endif
@@ -67,11 +67,11 @@
     @if($hasMore)
         <div x-intersect="$wire.loadMore()" class="mt-8 flex justify-center py-4">
             <div wire:loading.flex wire:target="loadMore" class="items-center gap-2 text-sm text-gray-400">
-                <svg class="h-5 w-5 animate-spin text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <svg class="h-5 w-5 animate-spin text-brand-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                 Loading more courses...
             </div>
             <div wire:loading.remove wire:target="loadMore" class="text-sm text-gray-300">
-                <svg class="h-5 w-5 animate-spin text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <svg class="h-5 w-5 animate-spin text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
             </div>
         </div>
     @elseif($courses->count() > 0)

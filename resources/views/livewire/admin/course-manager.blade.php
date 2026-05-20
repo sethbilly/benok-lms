@@ -5,7 +5,7 @@
             <p class="text-sm text-gray-500">Create and manage courses, assign instructors</p>
         </div>
         @if(auth()->user()->hasPermission('courses.add'))
-            <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+            <button wire:click="openModal" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                 Add Course
             </button>
         @endif
@@ -13,21 +13,21 @@
 
     <div class="mb-6">
         <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search courses..."
-            class="w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+            class="w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($courses as $course)
             <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-900/5 hover:shadow-md transition">
                 <div class="flex items-start justify-between mb-3">
-                    <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">{{ $course->code }}</span>
+                    <span class="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">{{ $course->code }}</span>
                     <button wire:click="togglePublish({{ $course->id }})" class="text-xs font-medium px-2 py-1 rounded-full {{ $course->is_published ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
                         {{ $course->is_published ? 'Published' : 'Draft' }}
                     </button>
                 </div>
                 <h3 class="text-sm font-semibold text-gray-900 mb-1">{{ $course->title }}</h3>
                 @if($course->pathway)
-                    <span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-0.5 text-[10px] font-medium text-purple-700 mb-1">{{ $course->pathway->name }}</span>
+                    <span class="inline-flex items-center rounded-md bg-accent-50 px-2 py-0.5 text-[10px] font-medium text-accent-700 mb-1">{{ $course->pathway->name }}</span>
                 @endif
                 <p class="text-xs text-gray-500 mb-3 line-clamp-2">{{ $course->description ?? 'No description' }}</p>
                 <div class="flex items-center gap-4 text-xs text-gray-400 mb-3">
@@ -49,7 +49,7 @@
                 @endif
                 <div class="flex gap-2">
                     @if(auth()->user()->hasPermission('courses.edit'))
-                        <button wire:click="editCourse({{ $course->id }})" class="text-indigo-600 hover:text-indigo-800" title="Edit Course">
+                        <button wire:click="editCourse({{ $course->id }})" class="text-brand-600 hover:text-brand-800" title="Edit Course">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         </button>
                     @endif
@@ -75,26 +75,26 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div class="col-span-2 sm:col-span-1">
                             <label class="block text-sm font-medium text-gray-700">Course Code</label>
-                            <input wire:model="code" type="text" placeholder="e.g. CS101" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                            <input wire:model="code" type="text" placeholder="e.g. CS101" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                             @error('code') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div class="col-span-2 sm:col-span-1">
                             <label class="block text-sm font-medium text-gray-700">Credit Hours</label>
-                            <input wire:model="credit_hours" type="number" min="1" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                            <input wire:model="credit_hours" type="number" min="1" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                         </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Title</label>
-                        <input wire:model="title" type="text" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                        <input wire:model="title" type="text" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                         @error('title') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Description</label>
-                        <textarea wire:model="description" rows="3" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"></textarea>
+                        <textarea wire:model="description" rows="3" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Pathway</label>
-                        <select wire:model="pathway_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
+                        <select wire:model="pathway_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                             <option value="">No Pathway</option>
                             @foreach($pathways as $pathway)
                                 <option value="{{ $pathway->id }}">{{ $pathway->name }}</option>
@@ -106,7 +106,7 @@
                         <div class="max-h-32 overflow-y-auto rounded-lg border border-gray-200 p-2 space-y-1">
                             @foreach($instructors as $instructor)
                                 <label class="flex items-center gap-2 rounded p-1 hover:bg-gray-50 cursor-pointer">
-                                    <input wire:model="selectedInstructors" type="checkbox" value="{{ $instructor->id }}" class="h-4 w-4 rounded border-gray-300 text-indigo-600" />
+                                    <input wire:model="selectedInstructors" type="checkbox" value="{{ $instructor->id }}" class="h-4 w-4 rounded border-gray-300 text-brand-600" />
                                     <span class="text-sm text-gray-700">{{ $instructor->name }}</span>
                                 </label>
                             @endforeach
@@ -114,17 +114,17 @@
                     </div>
                     <div class="flex items-center gap-6">
                         <label class="flex items-center gap-2">
-                            <input wire:model="is_published" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-indigo-600" />
+                            <input wire:model="is_published" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-600" />
                             <span class="text-sm text-gray-700">Published</span>
                         </label>
                         <label class="flex items-center gap-2">
-                            <input wire:model="requires_approval" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-indigo-600" />
+                            <input wire:model="requires_approval" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-600" />
                             <span class="text-sm text-gray-700">Requires enrollment approval</span>
                         </label>
                     </div>
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" wire:click="$set('showModal', false)" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">Cancel</button>
-                        <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition">
+                        <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 transition">
                             {{ $editingId ? 'Update' : 'Create' }}
                         </button>
                     </div>

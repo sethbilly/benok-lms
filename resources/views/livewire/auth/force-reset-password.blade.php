@@ -1,7 +1,7 @@
 <div class="flex min-h-screen items-center justify-center px-4 py-12">
     <div class="w-full max-w-md">
         <div class="mb-8 text-center">
-            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-xl font-bold text-white shadow-lg">B</div>
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-xl font-bold text-white shadow-lg">B</div>
             <h2 class="mt-4 text-2xl font-bold text-gray-900">Set Your Password</h2>
             <p class="mt-1 text-sm text-gray-500">You must set a new password before continuing</p>
         </div>
@@ -14,7 +14,7 @@
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">New Password</label>
                     <input wire:model="password" id="password" type="password"
-                        class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                        class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                     <ul class="mt-2 space-y-1 text-xs text-gray-500">
                         <li>At least 8 characters long</li>
                         <li>At least one uppercase letter (A-Z)</li>
@@ -27,10 +27,10 @@
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
                     <input wire:model="password_confirmation" id="password_confirmation" type="password"
-                        class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                        class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-sm transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                 </div>
 
-                <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                <button type="submit" class="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
                     <span wire:loading.remove wire:target="resetPassword">Set Password</span>
                     <span wire:loading wire:target="resetPassword">Saving...</span>
                 </button>

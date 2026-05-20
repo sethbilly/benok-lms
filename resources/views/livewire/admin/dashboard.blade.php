@@ -41,7 +41,7 @@
         </div>
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5">
             <div class="flex items-center gap-4">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <div>
@@ -54,9 +54,9 @@
 
     {{-- Secondary Stats --}}
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-8">
-        <div class="rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 p-6 text-white shadow-sm">
+        <div class="rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 p-6 text-white shadow-sm">
             <p class="text-3xl font-bold">{{ $totalStudents }}</p>
-            <p class="text-sm text-indigo-100">Students</p>
+            <p class="text-sm text-brand-100">Students</p>
         </div>
         <div class="rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-6 text-white shadow-sm">
             <p class="text-3xl font-bold">{{ $totalInstructors }}</p>
@@ -100,7 +100,7 @@
                 @forelse($recentUsers as $user)
                     <div class="flex items-center justify-between px-6 py-3">
                         <div class="flex items-center gap-3">
-                            <div class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-xs font-bold">
+                            <div class="h-8 w-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 text-xs font-bold">
                                 {{ strtoupper(substr($user->first_name, 0, 1)) }}{{ strtoupper(substr($user->last_name, 0, 1)) }}
                             </div>
                             <div>

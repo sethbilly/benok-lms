@@ -5,7 +5,7 @@
             <p class="text-sm text-gray-500">Upload and manage course materials (PDF, Video, DOCX, Audio)</p>
         </div>
         @if(auth()->user()->hasPermission('materials.upload'))
-            <button wire:click="openModal" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+            <button wire:click="openModal" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                 Upload Material
             </button>
         @endif
@@ -14,9 +14,9 @@
     <div class="mb-6 flex flex-col sm:flex-row gap-4">
         <div class="flex-1">
             <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search materials..."
-                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
         </div>
-        <select wire:model.live="courseFilter" class="rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
+        <select wire:model.live="courseFilter" class="rounded-lg border border-gray-300 px-4 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
             <option value="">All Courses</option>
             @foreach($courses as $course)
                 <option value="{{ $course->id }}">{{ $course->code }} - {{ $course->title }}</option>
@@ -25,13 +25,13 @@
     </div>
 
     <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-900/5">
+        <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Material</th>
                     <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Course</th>
                     <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Type</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Access</th>
                     <th class="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500">Actions</th>
                 </tr>
             </thead>
@@ -48,12 +48,6 @@
                                 {{ Str::afterLast($material->file_type, '/') }}
                             </span>
                         </td>
-                        <td class="px-6 py-4">
-                            <button wire:click="toggleDownloadable({{ $material->id }})" class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium cursor-pointer
-                                {{ $material->is_downloadable ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">
-                                {{ $material->is_downloadable ? 'Downloadable' : 'View Only' }}
-                            </button>
-                        </td>
                         <td class="px-6 py-4 text-right">
                             @if(auth()->user()->hasPermission('materials.delete'))
                                 <button wire:click="deleteMaterial({{ $material->id }})" wire:confirm="Delete this material?" class="text-red-600 hover:text-red-800" title="Delete Material">
@@ -64,11 +58,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-12 text-center text-sm text-gray-400">No materials found</td>
+                        <td colspan="4" class="px-6 py-12 text-center text-sm text-gray-400">No materials found</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
+        </div>
         <div class="border-t px-6 py-3">{{ $materials->links() }}</div>
     </div>
 
@@ -79,12 +74,12 @@
                 <form wire:submit="saveMaterial" class="space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Title @if(!$editingId)<span class="text-gray-400 font-normal">(optional for multiple files)</span>@endif</label>
-                        <input wire:model="title" type="text" placeholder="{{ $editingId ? '' : 'Leave blank to use file names' }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" />
+                        <input wire:model="title" type="text" placeholder="{{ $editingId ? '' : 'Leave blank to use file names' }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                         @error('title') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Course</label>
-                        <select wire:model.live="course_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
+                        <select wire:model.live="course_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                             <option value="">Select Course</option>
                             @foreach($courses as $course)
                                 <option value="{{ $course->id }}">{{ $course->code }} - {{ $course->title }}</option>
@@ -95,7 +90,7 @@
                     @if($modules->isNotEmpty())
                         <div>
                             <label class="block text-sm font-medium text-gray-700">Module (Optional)</label>
-                            <select wire:model="course_module_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none">
+                            <select wire:model="course_module_id" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                                 <option value="">No Module</option>
                                 @foreach($modules as $module)
                                     <option value="{{ $module->id }}">{{ $module->title }}</option>
@@ -105,22 +100,21 @@
                     @endif
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Description</label>
-                        <textarea wire:model="description" rows="2" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"></textarea>
+                        <textarea wire:model="description" rows="2" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">{{ $editingId ? 'File' : 'Files' }} (PDF, Video, DOCX, PPTX, Audio)</label>
-                        <input wire:model="files" type="file" {{ $editingId ? '' : 'multiple' }} accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.mp4,.mp3,.wav,.avi,.mov" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-600 hover:file:bg-indigo-100" />
+                        <input wire:model="files" type="file" {{ $editingId ? '' : 'multiple' }} accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.mp4,.mp3,.wav,.avi,.mov" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-600 hover:file:bg-brand-100" />
                         @error('files') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         @error('files.*') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                        <div wire:loading wire:target="files" class="mt-1 text-xs text-indigo-600">Uploading...</div>
+                        <div wire:loading wire:target="files" class="mt-1 text-xs text-brand-600">Uploading...</div>
                     </div>
-                    <label class="flex items-center gap-2">
-                        <input wire:model="is_downloadable" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-indigo-600" />
-                        <span class="text-sm text-gray-700">Allow download (default: view only)</span>
-                    </label>
+                    <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+                        Materials are view-only. Students cannot download, print, or copy them.
+                    </div>
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" wire:click="$set('showModal', false)" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">Cancel</button>
-                        <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition">Upload</button>
+                        <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 transition">Upload</button>
                     </div>
                 </form>
             </div>

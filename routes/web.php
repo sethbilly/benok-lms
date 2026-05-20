@@ -36,6 +36,8 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+Route::view('/help', 'help')->name('help');
+
 Route::get('/login', Login::class)->name('login')->middleware('guest');
 Route::get('/register', Register::class)->name('register')->middleware('guest');
 

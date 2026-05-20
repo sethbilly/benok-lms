@@ -13,10 +13,10 @@
                 </div>
                 <div class="divide-y">
                     @forelse($enrollments as $enrollment)
-                        <button wire:click="selectCourse({{ $enrollment->id }})" class="w-full px-4 py-3 text-left hover:bg-gray-50 transition {{ $selectedCourseId === $enrollment->course_id ? 'bg-indigo-50 border-l-2 border-indigo-600' : '' }}">
+                        <button wire:click="selectCourse({{ $enrollment->id }})" class="w-full px-4 py-3 text-left hover:bg-gray-50 transition {{ $selectedCourseId === $enrollment->course_id ? 'bg-brand-50 border-l-2 border-brand-600' : '' }}">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <p class="text-sm font-medium {{ $selectedCourseId === $enrollment->course_id ? 'text-indigo-700' : 'text-gray-900' }}">{{ $enrollment->course->title ?? 'N/A' }}</p>
+                                    <p class="text-sm font-medium {{ $selectedCourseId === $enrollment->course_id ? 'text-brand-700' : 'text-gray-900' }}">{{ $enrollment->course->title ?? 'N/A' }}</p>
                                     <p class="text-xs text-gray-500">{{ $enrollment->course->code ?? '' }}</p>
                                 </div>
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium
@@ -27,14 +27,14 @@
                             @if($enrollment->status === 'approved')
                                 <div class="mt-2 flex items-center gap-2">
                                     <div class="h-1.5 flex-1 rounded-full bg-gray-200 overflow-hidden">
-                                        <div class="h-full rounded-full bg-indigo-600 transition-all" style="width: {{ $enrollment->progress_percentage }}%"></div>
+                                        <div class="h-full rounded-full bg-brand-600 transition-all" style="width: {{ $enrollment->progress_percentage }}%"></div>
                                     </div>
                                     <span class="text-[10px] text-gray-400">{{ $enrollment->progress_percentage }}%</span>
                                 </div>
                             @endif
                         </button>
                     @empty
-                        <p class="px-4 py-8 text-center text-sm text-gray-400">No courses yet. <a href="{{ route('student.courses') }}" class="text-indigo-600 hover:text-indigo-800">Browse courses</a></p>
+                        <p class="px-4 py-8 text-center text-sm text-gray-400">No courses yet. <a href="{{ route('student.courses') }}" class="text-brand-600 hover:text-brand-800">Browse courses</a></p>
                     @endforelse
                 </div>
             </div>
@@ -47,7 +47,7 @@
                 <div class="space-y-6">
                     {{-- Course Header --}}
                     <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5">
-                        <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">{{ $course->code }}</span>
+                        <span class="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">{{ $course->code }}</span>
                         <h3 class="mt-2 text-lg font-semibold text-gray-900">{{ $course->title }}</h3>
                         <p class="mt-1 text-sm text-gray-500">{{ $course->description ?? 'No description' }}</p>
                         @if($course->instructors->isNotEmpty())
@@ -61,7 +61,7 @@
                     @if($courseMaterials->isNotEmpty())
                         <div class="rounded-xl bg-white shadow-sm ring-1 ring-gray-900/5">
                             <div class="flex items-center gap-3 border-b px-6 py-4">
-                                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                                 </div>
                                 <h4 class="font-medium text-gray-900">Course Materials</h4>
@@ -78,7 +78,7 @@
                                                 <p class="text-xs text-gray-500">{{ Str::afterLast($material->file_type ?? '', '/') }} @if($material->file_size) &middot; {{ number_format($material->file_size / 1024, 1) }} KB @endif</p>
                                             </div>
                                         </div>
-                                        <a href="{{ route('student.materials.show', $material) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800">
+                                        <a href="{{ route('student.materials.show', $material) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-800">
                                             View
                                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                         </a>
@@ -119,7 +119,7 @@
                                                 <p class="text-xs text-gray-500">{{ Str::afterLast($material->file_type ?? '', '/') }} @if($material->file_size) &middot; {{ number_format($material->file_size / 1024, 1) }} KB @endif</p>
                                             </div>
                                         </div>
-                                        <a href="{{ route('student.materials.show', $material) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800">
+                                        <a href="{{ route('student.materials.show', $material) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-800">
                                             View
                                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                         </a>

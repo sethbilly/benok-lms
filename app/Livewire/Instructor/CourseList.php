@@ -4,6 +4,7 @@ namespace App\Livewire\Instructor;
 
 use App\Models\CourseMaterial;
 use App\Models\CourseModule;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -77,14 +78,14 @@ class CourseList extends Component
                 'file_name' => $fileName,
                 'file_type' => $fileType,
                 'file_size' => $fileSize,
-                'is_downloadable' => $this->materialIsDownloadable,
+                'is_downloadable' => false,
             ]);
         }
 
         $count = count($this->materialFiles);
         $this->showMaterialModal = false;
         $this->resetMaterialForm();
-        session()->flash('success', $count . ' material(s) uploaded successfully.');
+        session()->flash('success', $count.' material(s) uploaded successfully.');
     }
 
     public function deleteMaterial(int $id): void
@@ -157,7 +158,7 @@ class CourseList extends Component
         $this->moduleDescription = '';
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         $user = Auth::user();
         $courses = $user->instructedCourses()->with(['modules.materials', 'materials'])->withCount(['enrollments' => fn ($q) => $q->where('status', 'approved')])->get();

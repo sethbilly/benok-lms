@@ -73,7 +73,7 @@ class MaterialManager extends Component
                 'course_id' => $this->course_id,
                 'course_module_id' => $this->course_module_id ?: null,
                 'description' => $this->description ?: null,
-                'is_downloadable' => $this->is_downloadable,
+                'is_downloadable' => false,
             ];
 
             if (! empty($this->files)) {
@@ -106,7 +106,7 @@ class MaterialManager extends Component
                     'file_name' => $fileName,
                     'file_type' => $fileType,
                     'file_size' => $fileSize,
-                    'is_downloadable' => $this->is_downloadable,
+                    'is_downloadable' => false,
                 ]);
             }
         }
@@ -128,12 +128,6 @@ class MaterialManager extends Component
 
         $material->delete();
         session()->flash('success', 'Material deleted.');
-    }
-
-    public function toggleDownloadable(int $id): void
-    {
-        $material = CourseMaterial::query()->findOrFail($id);
-        $material->update(['is_downloadable' => ! $material->is_downloadable]);
     }
 
     public function resetForm(): void
