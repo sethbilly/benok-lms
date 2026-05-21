@@ -4,6 +4,7 @@ namespace App\Livewire\Student;
 
 use App\Models\Course;
 use App\Models\Enrollment;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
@@ -53,14 +54,14 @@ class BrowseCourses extends Component
             : 'You have been enrolled successfully.');
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         $user = Auth::user();
         $enrolledCourseIds = Enrollment::query()->where('user_id', $user->id)->pluck('course_id');
 
         $query = Course::query()
             ->where('is_published', true)
-            ->with(['instructors', 'semester.academicYear', 'studentLevel', 'pathway'])
+            ->with(['instructors', 'pathway'])
             ->withCount(['enrollments' => fn ($q) => $q->where('status', 'approved'), 'modules', 'materials'])
             ->when($this->search, fn ($q) => $q->where(fn ($sub) => $sub->where('title', 'like', "%{$this->search}%")->orWhere('code', 'like', "%{$this->search}%")))
             ->latest();

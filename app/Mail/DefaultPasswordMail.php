@@ -23,7 +23,7 @@ class DefaultPasswordMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Benok LMS Account Credentials',
+            subject: 'Your CIMG LMS Account Credentials',
         );
     }
 

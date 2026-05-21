@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\MaterialViewController;
-use App\Livewire\Admin\AcademicManager;
 use App\Livewire\Admin\CourseManager;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\EnrollmentManager;
@@ -36,6 +35,8 @@ Route::get('/', function () {
 
     return view('welcome');
 })->name('home');
+
+Route::view('/help', 'help')->name('help');
 
 Route::get('/login', Login::class)->name('login')->middleware('guest');
 Route::get('/register', Register::class)->name('register')->middleware('guest');
@@ -72,7 +73,6 @@ Route::prefix('admin')->middleware(['auth', 'role:administrator'])->group(functi
     Route::get('/pathways', PathwayManager::class)->name('admin.pathways');
     Route::get('/courses', CourseManager::class)->name('admin.courses');
     Route::get('/enrollments', EnrollmentManager::class)->name('admin.enrollments');
-    Route::get('/academics', AcademicManager::class)->name('admin.academics');
     Route::get('/materials', MaterialManager::class)->name('admin.materials');
     Route::get('/roles', RoleManager::class)->name('admin.roles');
     Route::get('/student-approvals', StudentApproval::class)->name('admin.student-approvals');

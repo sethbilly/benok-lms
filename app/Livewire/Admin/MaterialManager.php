@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\Course;
 use App\Models\CourseMaterial;
 use App\Models\CourseModule;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -72,7 +73,7 @@ class MaterialManager extends Component
                 'course_id' => $this->course_id,
                 'course_module_id' => $this->course_module_id ?: null,
                 'description' => $this->description ?: null,
-                'is_downloadable' => $this->is_downloadable,
+                'is_downloadable' => false,
             ];
 
             if (! empty($this->files)) {
@@ -105,7 +106,7 @@ class MaterialManager extends Component
                     'file_name' => $fileName,
                     'file_type' => $fileType,
                     'file_size' => $fileSize,
-                    'is_downloadable' => $this->is_downloadable,
+                    'is_downloadable' => false,
                 ]);
             }
         }
@@ -113,7 +114,7 @@ class MaterialManager extends Component
         $count = count($this->files) ?: 1;
         $this->showModal = false;
         $this->resetForm();
-        session()->flash('success', $count . ' material(s) saved successfully.');
+        session()->flash('success', $count.' material(s) saved successfully.');
     }
 
     public function deleteMaterial(int $id): void
@@ -129,12 +130,6 @@ class MaterialManager extends Component
         session()->flash('success', 'Material deleted.');
     }
 
-    public function toggleDownloadable(int $id): void
-    {
-        $material = CourseMaterial::query()->findOrFail($id);
-        $material->update(['is_downloadable' => ! $material->is_downloadable]);
-    }
-
     public function resetForm(): void
     {
         $this->editingId = null;
@@ -146,7 +141,7 @@ class MaterialManager extends Component
         $this->files = [];
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         return view('livewire.admin.material-manager', [
             'materials' => CourseMaterial::query()

@@ -4,9 +4,8 @@ namespace App\Livewire\Admin;
 
 use App\Models\Course;
 use App\Models\Pathway;
-use App\Models\Semester;
-use App\Models\StudentLevel;
 use App\Models\User;
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -25,10 +24,6 @@ class CourseManager extends Component
     public string $code = '';
 
     public string $description = '';
-
-    public ?int $semester_id = null;
-
-    public ?int $student_level_id = null;
 
     public int $credit_hours = 3;
 
@@ -60,8 +55,6 @@ class CourseManager extends Component
         $this->code = $course->code;
         $this->description = $course->description ?? '';
         $this->pathway_id = $course->pathway_id;
-        $this->semester_id = $course->semester_id;
-        $this->student_level_id = $course->student_level_id;
         $this->credit_hours = $course->credit_hours;
         $this->is_published = $course->is_published;
         $this->requires_approval = $course->requires_approval;
@@ -80,7 +73,7 @@ class CourseManager extends Component
         if (! $this->editingId) {
             $rules['code'][] = 'unique:courses';
         } else {
-            $rules['code'][] = 'unique:courses,code,' . $this->editingId;
+            $rules['code'][] = 'unique:courses,code,'.$this->editingId;
         }
 
         $this->validate($rules);
@@ -90,8 +83,6 @@ class CourseManager extends Component
             'code' => strtoupper($this->code),
             'description' => $this->description ?: null,
             'pathway_id' => $this->pathway_id ?: null,
-            'semester_id' => $this->semester_id ?: null,
-            'student_level_id' => $this->student_level_id ?: null,
             'credit_hours' => $this->credit_hours,
             'is_published' => $this->is_published,
             'requires_approval' => $this->requires_approval,
@@ -130,25 +121,21 @@ class CourseManager extends Component
         $this->code = '';
         $this->description = '';
         $this->pathway_id = null;
-        $this->semester_id = null;
-        $this->student_level_id = null;
         $this->credit_hours = 3;
         $this->is_published = false;
         $this->requires_approval = true;
         $this->selectedInstructors = [];
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         return view('livewire.admin.course-manager', [
             'courses' => Course::query()
-                ->with(['pathway', 'semester.academicYear', 'studentLevel', 'instructors'])
+                ->with(['pathway', 'instructors'])
                 ->withCount(['enrollments', 'modules', 'materials'])
                 ->when($this->search, fn ($q) => $q->where('title', 'like', "%{$this->search}%")->orWhere('code', 'like', "%{$this->search}%"))
                 ->latest()
                 ->paginate(15),
-            'semesters' => Semester::query()->with('academicYear')->get(),
-            'levels' => StudentLevel::query()->orderBy('sort_order')->get(),
             'pathways' => Pathway::query()->orderBy('name')->get(),
             'instructors' => User::query()->whereHas('roles', fn ($q) => $q->where('slug', 'instructor'))->get(),
         ]);

@@ -30,7 +30,7 @@
         </div>
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5">
             <div class="flex items-center gap-4">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 </div>
                 <div>
@@ -69,7 +69,7 @@
                             <div class="text-right">
                                 <div class="flex items-center gap-2">
                                     <div class="h-2 w-16 rounded-full bg-gray-200 overflow-hidden">
-                                        <div class="h-full rounded-full bg-indigo-600" style="width: {{ $enrollment->progress_percentage }}%"></div>
+                                        <div class="h-full rounded-full bg-brand-600" style="width: {{ $enrollment->progress_percentage }}%"></div>
                                     </div>
                                     <span class="text-xs text-gray-500">{{ $enrollment->progress_percentage }}%</span>
                                 </div>

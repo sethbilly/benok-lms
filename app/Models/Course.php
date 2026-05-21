@@ -18,8 +18,6 @@ class Course extends Model
         'code',
         'description',
         'thumbnail',
-        'semester_id',
-        'student_level_id',
         'credit_hours',
         'is_published',
         'requires_approval',
@@ -39,22 +37,6 @@ class Course extends Model
     public function pathway(): BelongsTo
     {
         return $this->belongsTo(Pathway::class);
-    }
-
-    /**
-     * @return BelongsTo<Semester, $this>
-     */
-    public function semester(): BelongsTo
-    {
-        return $this->belongsTo(Semester::class);
-    }
-
-    /**
-     * @return BelongsTo<StudentLevel, $this>
-     */
-    public function studentLevel(): BelongsTo
-    {
-        return $this->belongsTo(StudentLevel::class);
     }
 
     /**

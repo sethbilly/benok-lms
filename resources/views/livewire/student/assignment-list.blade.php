@@ -12,7 +12,7 @@
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <h3 class="text-sm font-semibold text-gray-900">{{ $assignment->title }}</h3>
-                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium {{ $assignment->type === 'quiz' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700' }}">{{ ucfirst($assignment->type) }}</span>
+                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium {{ $assignment->type === 'quiz' ? 'bg-accent-100 text-accent-700' : 'bg-blue-100 text-blue-700' }}">{{ ucfirst($assignment->type) }}</span>
                         </div>
                         <p class="text-xs text-gray-500">{{ $assignment->course->code ?? '' }} - {{ $assignment->course->title ?? '' }}</p>
                     </div>
@@ -50,7 +50,7 @@
                             </div>
                         @endif
                         @if(!$submission)
-                            <button wire:click="openSubmitModal({{ $assignment->id }})" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 transition">
+                            <button wire:click="openSubmitModal({{ $assignment->id }})" class="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 transition">
                                 Submit
                             </button>
                         @elseif(!$submission->isGraded())
@@ -79,16 +79,16 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Your Answer / Notes</label>
                         <textarea wire:model="submissionContent" rows="4" placeholder="Type your answer here..."
-                            class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"></textarea>
+                            class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Attachment (Optional)</label>
-                        <input wire:model="submissionFile" type="file" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-600 hover:file:bg-indigo-100" />
-                        <div wire:loading wire:target="submissionFile" class="mt-1 text-xs text-indigo-600">Uploading...</div>
+                        <input wire:model="submissionFile" type="file" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-600 hover:file:bg-brand-100" />
+                        <div wire:loading wire:target="submissionFile" class="mt-1 text-xs text-brand-600">Uploading...</div>
                     </div>
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" wire:click="$set('showSubmitModal', false)" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">Cancel</button>
-                        <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition">Submit</button>
+                        <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 transition">Submit</button>
                     </div>
                 </form>
             </div>

@@ -69,6 +69,14 @@ class Login extends Component
             return;
         }
 
+        if ($user->must_reset_password) {
+            Auth::login($user, $this->remember);
+            session()->regenerate();
+            $this->redirect(route('password.force-reset'), navigate: false);
+
+            return;
+        }
+
         if ($user->isAdmin()) {
             $this->completeLogin($user);
 
